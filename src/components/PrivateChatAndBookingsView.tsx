@@ -1954,7 +1954,7 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
                     onSubmit={handleSendPrivateMessage}
                     className="px-4 sm:px-6 py-2.5 flex items-center gap-2.5"
                   >
-                    <input
+                    <input                    <input
                       type="text"
                       maxLength={1000}
                       value={msgText}
@@ -1964,12 +1964,18 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
                       className="flex-1 min-h-[42px] bg-[#1A1A22] border border-[#2C2C35] focus:border-[#D4A853] rounded-xl px-3.5 py-2 text-sm text-[#F5F2EB] placeholder:text-[#66645E] outline-none"
                     />
                     <button
+                      type="submit"
+                      disabled={sending || !msgText.trim()}
+                      className="min-h-[42px] px-4 py-2 rounded-xl bg-[#D4A853] hover:bg-[#E3B968] text-[#0B0B0E] font-bold text-xs inline-flex items-center gap-1.5 disabled:opacity-40 cursor-pointer shrink-0 transition-colors"
+                    >
+                      <span>إرسال</span>
+                      <Send className="w-3.5 h-3.5" />
+                    </button>
+                  </form>
+                </div>
+              );
+            })()}
 
-              })()}
-            </div>
-          );
-        })()
-      )}
 
       {/* Book Appointment Modal */}
       {showBookingModal && targetBarber && (
