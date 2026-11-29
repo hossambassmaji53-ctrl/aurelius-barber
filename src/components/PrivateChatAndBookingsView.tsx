@@ -1938,18 +1938,18 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
                       </button>
                     </div>
                   )}
-                  {isOtherTypingNow && (
+                                    {isOtherTypingNow && (
                     <div className="px-4 sm:px-6 py-1.5 border-b border-[#1E1E26] bg-[#13131B] flex items-center gap-2 text-xs text-[#A6A39B]">
                       <span className="inline-flex items-center gap-1" aria-hidden="true">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#D4A853] animate-bounce" />
                         <span className="w-1.5 h-1.5 rounded-full bg-[#D4A853] animate-bounce [animation-delay:150ms]" />
                         <span className="w-1.5 h-1.5 rounded-full bg-[#D4A853] animate-bounce [animation-delay:300ms]" />
                       </span>
-                                            <span className="font-semibold truncate">
+                      <span className="font-semibold truncate">
                         {otherName} يكتب الآن...
                       </span>
                     </div>
-                                                      })}
+                  )}
                 <div className="shrink-0 border-t border-[#22222B] bg-[#121218]">
                   <form
                     onSubmit={handleSendPrivateMessage}
@@ -1973,6 +1973,8 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
                       <Send className="w-3.5 h-3.5" />
                     </button>
                   </form>
+                </div>
+
                 </div>
 
                       <Send className="w-3.5 h-3.5" />
