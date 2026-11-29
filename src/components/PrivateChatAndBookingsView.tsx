@@ -1949,7 +1949,9 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
                         {otherName} يكتب الآن...
                       </span>
                     </div>
-                                    <form
+                                                      })}
+                <div className="shrink-0 border-t border-[#22222B] bg-[#121218]">
+                  <form
                     onSubmit={handleSendPrivateMessage}
                     className="px-4 sm:px-6 py-2.5 flex items-center gap-2.5"
                   >
@@ -1962,13 +1964,17 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
                       placeholder="اكتب رسالة خاصة..."
                       className="flex-1 min-h-[42px] bg-[#1A1A22] border border-[#2C2C35] focus:border-[#D4A853] rounded-xl px-3.5 py-2 text-sm text-[#F5F2EB] placeholder:text-[#66645E] outline-none"
                     />
-
                     <button
                       type="submit"
                       disabled={sending || !msgText.trim()}
                       className="min-h-[42px] px-4 py-2 rounded-xl bg-[#D4A853] hover:bg-[#E3B968] text-[#0B0B0E] font-bold text-xs inline-flex items-center gap-1.5 disabled:opacity-40 cursor-pointer shrink-0 transition-colors"
                     >
                       <span>إرسال</span>
+                      <Send className="w-3.5 h-3.5" />
+                    </button>
+                  </form>
+                </div>
+
                       <Send className="w-3.5 h-3.5" />
                     </button>
                   </form>
