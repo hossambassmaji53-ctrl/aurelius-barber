@@ -1953,8 +1953,7 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
                   <form
                     onSubmit={handleSendPrivateMessage}
                     className="px-4 sm:px-6 py-2.5 flex items-center gap-2.5"
-                  >
-                    <input                    <input
+                    <input
                       type="text"
                       maxLength={1000}
                       value={msgText}
