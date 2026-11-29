@@ -1965,24 +1965,13 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
                       className="flex-1 min-h-[42px] bg-[#1A1A22] border border-[#2C2C35] focus:border-[#D4A853] rounded-xl px-3.5 py-2 text-sm text-[#F5F2EB] placeholder:text-[#66645E] outline-none"
                     />
                     <button
-                      type="submit"
-                      disabled={sending || !msgText.trim()}
-                      className="min-h-[42px] px-4 py-2 rounded-xl bg-[#D4A853] hover:bg-[#E3B968] text-[#0B0B0E] font-bold text-xs inline-flex items-center gap-1.5 disabled:opacity-40 cursor-pointer shrink-0 transition-colors"
-                    >
-                      <span>إرسال</span>
-                      <Send className="w-3.5 h-3.5" />
-                    </button>
                   </form>
                 </div>
+              );
+            })()}
+
       {/* Book Appointment Modal */}
-      {showBookingModal && targetBarber && (
-        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-[#141419] border border-[#2C2C35] rounded-2xl p-6 space-y-5 shadow-2xl">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <Avatar
-                  src={targetBarber.photoURL}
-                  name={targetBarber.displayName}
+
                   size="sm"
                   role={getPrimaryRole(targetBarber)}
                   roles={getUserRoles(targetBarber)}
