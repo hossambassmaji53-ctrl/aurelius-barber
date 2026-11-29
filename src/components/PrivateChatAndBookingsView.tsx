@@ -1972,17 +1972,15 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
                       <span>إرسال</span>
                       <Send className="w-3.5 h-3.5" />
                     </button>
-                  </form>
-                </div>
+<button
+  type="submit"
+  disabled={sending || !msgText.trim()}
+  className="min-h-[42px] px-4 py-2 rounded-xl bg-[#D4A853] hover:bg-[#E3B968] text-[#0B0B0E] font-bold text-xs inline-flex items-center gap-1.5 disabled:opacity-40 cursor-pointer shrink-0 transition-colors"
+>
+  <span>إرسال</span>
+  <Send className="w-3.5 h-3.5" />
+</button>
 
-                </div>
-
-                      <Send className="w-3.5 h-3.5" />
-                    </button>
-                  </form>
-                </div>
-              );
-            })()}
 
 
       {/* Book Appointment Modal */}
