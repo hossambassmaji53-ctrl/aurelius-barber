@@ -1977,14 +1977,17 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
                 </div>
 
       {/* Book Appointment Modal */}
+      <Modal
+        isOpen={showBookingModal}
+        onClose={() => setShowBookingModal(false)}
+        title=""
+        size="sm"
+        role={getPrimaryRole(targetBarber)}
+        roles={getUserRoles(targetBarber)}
+        avatarFrame={targetBarber.avatarFrame}
+        avatarFrameExpiresAt={targetBarber.avatarFrameExpiresAt}
+      />
 
-                  size="sm"
-                  role={getPrimaryRole(targetBarber)}
-                  roles={getUserRoles(targetBarber)}
-                  avatarFrame={targetBarber.avatarFrame}
-                  avatarFrameExpiresAt={targetBarber.avatarFrameExpiresAt}
-                />
-                <div>
                   <h3 className="text-base font-bold text-[#F5F2EB]">
                     حجز موعد مع {targetBarber.displayName}
                   </h3>
