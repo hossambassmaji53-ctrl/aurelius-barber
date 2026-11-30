@@ -1975,7 +1975,6 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
                     </button>
                   </form>
                 </div>
-
       {/* Book Appointment Modal */}
       <Modal
         isOpen={showBookingModal}
@@ -1986,25 +1985,25 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
         roles={getUserRoles(targetBarber)}
         avatarFrame={targetBarber.avatarFrame}
         avatarFrameExpiresAt={targetBarber.avatarFrameExpiresAt}
-      />
-
-                  <h3 className="text-base font-bold text-[#F5F2EB]">
-                    حجز موعد مع {targetBarber.displayName}
-                  </h3>
-                  <p className="text-xs text-[#9C968B]">
-                    {targetBarber.salonName || 'حلاق موثق'}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowBookingModal(false)}
-                className="p-1 text-[#9C968B] hover:text-white cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
+      >
+        <div className="space-y-4">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h3 className="text-base font-bold text-[#F5F2EB]">
+                حجز موعد مع {targetBarber.displayName}
+              </h3>
+              <p className="text-xs text-[#9C968B]">
+                {targetBarber.salonName || 'حلاق موثق'}
+              </p>
             </div>
-
+            <button
+              type="button"
+              onClick={() => setShowBookingModal(false)}
+              className="p-1 text-[#9C968B] hover:text-white cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
             <form onSubmit={handleCreateBooking} className="space-y-4">
               {(targetBarber.services || []).length > 0 ? (
                 <div className="space-y-1.5">
