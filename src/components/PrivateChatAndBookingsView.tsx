@@ -1894,10 +1894,13 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
                       </div>
                     );
                   })
-                )}
-              </div>
+                          </div>
+        </div>
+      );
+    })()}
 
-              {/* Pinned Bottom Composer + Live Typing Indicator */}
+      {/* Pinned Bottom Composer + Live Typing Indicator */}
+
               {(() => {
                 const isOtherBlocked = blockedSet.has(otherId);
                 const isOtherTypingNow = dmTypingDocs.some(
