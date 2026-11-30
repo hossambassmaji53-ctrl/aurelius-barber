@@ -1974,9 +1974,13 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
                       <Send className="w-3.5 h-3.5" />
                     </button>
                   </form>
-                </div>
+                              </form>
+            </div>
+          );
+        })()}
+
       {/* Book Appointment Modal */}
-      <Modal
+
         isOpen={showBookingModal}
         onClose={() => setShowBookingModal(false)}
         title=""
