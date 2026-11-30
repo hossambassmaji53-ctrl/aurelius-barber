@@ -2084,11 +2084,12 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
                 >
                   {bookingSubmitting ? 'جاري الإرسال...' : 'إرسال طلب الحجز'}
                 </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+                  </form>
+                </div>
+      </Modal>
+
+      {/* Reschedule Booking Modal */}
+
 
       {/* Reschedule Modal */}
       {rescheduleBooking && (
