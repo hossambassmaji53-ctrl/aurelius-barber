@@ -2081,11 +2081,14 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
                   type="submit"
                   disabled={bookingSubmitting}
                   className="px-5 py-2 rounded-xl bg-[#D4A853] hover:bg-[#E0B96B] text-[#0B0B0E] text-xs font-bold cursor-pointer disabled:opacity-60"
-                >
-                </div>
-              </form>
-            </div>
-          </Modal>
+                                >
+                  {bookingSubmitting ? 'جاري الإرسال...' : 'إرسال طلب الحجز'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </Modal>
+
 
       {/* Reschedule Booking Modal */}
 
