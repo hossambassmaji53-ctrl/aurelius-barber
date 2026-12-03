@@ -2249,7 +2249,7 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
           }
         }}
       />
-    </div>
-  );
-};
-         
+        </div>
+      )}
+    );
+      
