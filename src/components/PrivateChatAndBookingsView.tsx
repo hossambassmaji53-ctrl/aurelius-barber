@@ -2251,5 +2251,6 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
       />
         </div>
       ) : null}
-    );
-      
+    </>
+  );
+};
