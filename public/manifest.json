@@ -15,6 +15,12 @@
   "categories": ["lifestyle", "beauty", "social"],
   "icons": [
     {
+      "src": "/Screenshot_20261203-054542.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
       "src": "/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
