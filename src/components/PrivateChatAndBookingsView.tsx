@@ -1892,13 +1892,13 @@ export const PrivateChatAndBookingsView: React.FC<PrivateChatAndBookingsViewProp
                           </button>
                         )}
                       </div>
-                    );
-                  })
-                          </div>
+              );
+            })}
+          )}
         </div>
-      );
-    })()}
-
+      </div>
+    );
+  })()}
       {/* Pinned Bottom Composer + Live Typing Indicator */}
 
               {(() => {
