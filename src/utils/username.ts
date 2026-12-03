@@ -62,3 +62,39 @@ export function isActiveSpecialId(specialIdOrUser: any, nowMs: number = Date.now
       : 0;
   return expiryMs > 0 ? expiryMs > nowMs : true;
 }
+export function isNumericUserId(value: any): boolean {
+  if (value === null || value === undefined) return false;
+  const str = String(value).trim();
+  return /^[0-9]+$/.test(str);
+}
+
+export function isReservedSpecialNumber(value: any): boolean {
+  if (value === null || value === undefined) return false;
+  const str = String(value).trim();
+  if (!/^[0-9]+$/.test(str)) return false;
+  const reservedExact = new Set(["0", "1", "7", "100", "777", "888", "999", "1000"]);
+  if (reservedExact.has(str)) return true;
+  if (/^(\d)\1{2,}$/.test(str)) return true;
+  return str.length <= 3;
+}
+
+export function isValidUsername(username: any): boolean {
+  if (typeof username !== "string") return false;
+  const cleaned = username.trim().replace(/^@+/, "");
+  return /^[a-zA-Z0-9_.-]{3,24}$/.test(cleaned);
+}
+
+export function normalizeNumericIdInput(value: any): string {
+  if (value === null || value === undefined) return "";
+  return String(value).replace(/[^0-9]/g, "").slice(0, 12);
+}
+
+export function normalizeUsernameInput(value: any): string {
+  if (value === null || value === undefined) return "";
+  return String(value)
+    .trim()
+    .replace(/^@+/, "")
+    .replace(/[^a-zA-Z0-9_.-]/g, "")
+    .toLowerCase()
+    .slice(0, 24);
+}
