@@ -20,3 +20,45 @@ export function parseMessageTextSegments(text: string = ""): MessageTextSegment[
         : { type: "text" as const, value: part }
     );
 }
+export function getUserHandle(userOrName: any): string {
+  if (!userOrName) return "@user";
+  const raw =
+    typeof userOrName === "string"
+      ? userOrName
+      : userOrName.username ||
+        userOrName.handle ||
+        userOrName.displayName ||
+        userOrName.name ||
+        "user";
+  const cleaned = String(raw)
+    .trim()
+    .replace(/^@+/, "")
+    .replace(/\s+/g, "_")
+    .toLowerCase();
+  return `@${cleaned || "user"}`;
+}
+
+export function isActiveSpecialId(specialIdOrUser: any, nowMs: number = Date.now()): boolean {
+  if (!specialIdOrUser) return false;
+  if (typeof specialIdOrUser === "string") {
+    return specialIdOrUser.trim().length > 0;
+  }
+  const code = specialIdOrUser.specialId || specialIdOrUser.customId || specialIdOrUser.badgeId;
+  if (!code) return false;
+  const expiresAt =
+    specialIdOrUser.specialIdExpiresAt ??
+    specialIdOrUser.customIdExpiresAt ??
+    specialIdOrUser.expiresAt;
+  if (!expiresAt) return true;
+  const expiryMs =
+    typeof expiresAt === "number"
+      ? expiresAt
+      : expiresAt instanceof Date
+      ? expiresAt.getTime()
+      : typeof expiresAt?.toMillis === "function"
+      ? expiresAt.toMillis()
+      : typeof expiresAt?.seconds === "number"
+      ? expiresAt.seconds * 1000
+      : 0;
+  return expiryMs > 0 ? expiryMs > nowMs : true;
+}
